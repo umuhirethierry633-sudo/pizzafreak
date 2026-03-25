@@ -399,6 +399,23 @@ function placeOrder(){
   document.getElementById('fqty').value=1;fpizza.value='';
   document.querySelectorAll('.menu-card').forEach(c=>c.classList.remove('picked'));calcTotal();
   document.getElementById('tracker').scrollIntoView({behavior:'smooth'});
+  // At the end of your placeOrder() function
+const message = `New Pizza Order!
+ID: ${id}
+Name: ${name}
+Phone: ${phone}
+Address: ${addr}
+Pizza: ${p.emoji} ${p.name} (${curSize})
+Quantity: ${qty}
+Total: ${total} RWF
+Payment: ${pay}
+Notes: ${notes}`;
+
+const waNumber = '250788359324'; // Replace with your WhatsApp number in international format
+const waURL = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+// Open WhatsApp in a new tab
+window.open(waURL, '_blank');
 }
 function renderTable(){
   const tbody=document.getElementById('orderBody');
