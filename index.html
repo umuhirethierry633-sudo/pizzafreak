@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Freak Kigali 🍕</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --fire1:#FF4500;--fire2:#FF6B00;--fire3:#FFB700;
+  --bg:#0A0501;--cream:#FFF8EE;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden;cursor:none;}
+
+#cursor{position:fixed;width:20px;height:20px;border-radius:50%;background:var(--fire2);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:screen;}
+#cursor-trail{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--fire3);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:.6;transition:all .15s;}
+#fireCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.18;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(10,5,1,.95),transparent);backdrop-filter:blur(4px);}
+.nav-logo{font-family:'Permanent Marker',cursive;font-size:1.9rem;background:linear-gradient(135deg,var(--fire1),var(--fire3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:logoPulse 3s ease-in-out infinite;}
+@keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 8px #FF450088);}50%{filter:drop-shadow(0 0 24px #FF450099);}}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:#cc9966;text-decoration:none;font-weight:700;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;transition:color .2s,text-shadow .2s;}
+.nav-links a:hover{color:var(--fire3);text-shadow:0 0 12px var(--fire2);}
+.nav-cta{background:linear-gradient(135deg,var(--fire1),var(--fire2));color:white;padding:11px 26px;border-radius:50px;font-weight:800;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;text-decoration:none;box-shadow:0 4px 20px rgba(255,69,0,.5);transition:transform .2s,box-shadow .2s;animation:ctaPulse 2s ease-in-out infinite;}
+@keyframes ctaPulse{0%,100%{box-shadow:0 4px 20px rgba(255,69,0,.5);}50%{box-shadow:0 4px 40px rgba(255,107,0,.8),0 0 60px rgba(255,183,0,.2);}}
+.nav-cta:hover{transform:scale(1.05);}
+
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 30% 70%,#2d0f00 0%,#0A0501 55%),radial-gradient(ellipse at 80% 20%,#1a0800 0%,transparent 60%);}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,107,0,.08);animation:ringPulse 4s ease-in-out infinite;}
+.ring:nth-child(1){width:300px;height:300px;top:50%;left:70%;transform:translate(-50%,-50%);}
+.ring:nth-child(2){width:500px;height:500px;top:50%;left:70%;transform:translate(-50%,-50%);animation-delay:.5s;border-color:rgba(255,69,0,.06);}
+.ring:nth-child(3){width:750px;height:750px;top:50%;left:70%;transform:translate(-50%,-50%);animation-delay:1s;border-color:rgba(255,183,0,.04);}
+.ring:nth-child(4){width:1050px;height:1050px;top:50%;left:70%;transform:translate(-50%,-50%);animation-delay:1.5s;border-color:rgba(255,69,0,.02);}
+@keyframes ringPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1;}50%{transform:translate(-50%,-50%) scale(1.04);opacity:.5;}}
+.pizza-hero{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-size:min(42vw,500px);animation:pizzaFloat 6s ease-in-out infinite;filter:drop-shadow(0 0 80px rgba(255,107,0,.4));z-index:1;user-select:none;}
+@keyframes pizzaFloat{0%,100%{transform:translateY(-50%) rotate(-8deg);}33%{transform:translateY(-53%) rotate(-4deg);}66%{transform:translateY(-47%) rotate(-12deg);}}
+
+.hero-content{position:relative;z-index:2;padding:0 48px;max-width:680px;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,69,0,.12);border:1px solid rgba(255,107,0,.3);color:var(--fire3);padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;animation:fadeUp .8s ease both;}
+.flame-icon{animation:flameWiggle .6s ease-in-out infinite alternate;}
+@keyframes flameWiggle{from{transform:rotate(-8deg);}to{transform:rotate(8deg);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+h1.hero-title{font-family:'Permanent Marker',cursive;font-size:clamp(3.5rem,7vw,6.5rem);line-height:1.0;margin-bottom:24px;animation:fadeUp .8s .2s ease both;}
+.title-line1{display:block;color:var(--cream);}
+.title-line2{display:block;background:linear-gradient(135deg,var(--fire1) 0%,var(--fire3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(255,107,0,.4));}
+.hero-desc{color:#aa7744;font-size:1.1rem;line-height:1.8;max-width:440px;margin-bottom:40px;animation:fadeUp .8s .4s ease both;}
+.hero-desc strong{color:var(--fire3);}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .8s .6s ease both;}
+.btn-fire{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--fire1),var(--fire2));color:white;padding:16px 36px;border-radius:50px;font-weight:900;font-size:1rem;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:none;cursor:none;box-shadow:0 8px 32px rgba(255,69,0,.5);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;}
+.btn-fire:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(255,107,0,.6);}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--fire3);padding:16px 36px;border-radius:50px;font-weight:900;font-size:1rem;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:2px solid rgba(255,107,0,.4);cursor:none;transition:all .2s;}
+.btn-ghost:hover{border-color:var(--fire2);background:rgba(255,107,0,.08);transform:translateY(-3px);}
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);color:rgba(255,107,0,.4);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;animation:scrollBounce 2s ease-in-out infinite;}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(255,107,0,.4),transparent);}
+
+.ticker{background:linear-gradient(90deg,var(--fire1),var(--fire2),var(--fire3),var(--fire2),var(--fire1));background-size:200%;padding:14px 0;overflow:hidden;position:relative;z-index:2;animation:gradSlide 3s linear infinite;}
+@keyframes gradSlide{0%{background-position:0%;}100%{background-position:200%;}}
+.ticker-inner{display:flex;animation:tickerMove 22s linear infinite;white-space:nowrap;}
+@keyframes tickerMove{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.ticker-item{font-weight:900;font-size:.85rem;letter-spacing:3px;text-transform:uppercase;color:white;padding:0 32px;opacity:.9;}
+
+section{position:relative;z-index:2;}
+.section-eyebrow{display:inline-block;color:var(--fire2);font-size:.7rem;font-weight:800;letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;}
+.section-title{font-family:'Permanent Marker',cursive;font-size:clamp(2.2rem,4vw,3.5rem);margin-bottom:12px;background:linear-gradient(135deg,var(--cream),#cc9966);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.why{padding:100px 48px;background:linear-gradient(to bottom,var(--bg),#0f0601);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1100px;margin:60px auto 0;}
+.why-card{background:rgba(255,107,0,.04);border:1px solid rgba(255,107,0,.12);border-radius:20px;padding:36px 28px;text-align:center;transition:all .35s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+.why-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--fire1),var(--fire3));transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+.why-card:hover{transform:translateY(-8px);border-color:rgba(255,107,0,.4);background:rgba(255,107,0,.08);box-shadow:0 20px 60px rgba(255,69,0,.15);}
+.why-card:hover::before{transform:scaleX(1);}
+.why-icon{font-size:2.8rem;margin-bottom:16px;display:block;animation:iconBob 3s ease-in-out infinite;}
+.why-card:nth-child(2) .why-icon{animation-delay:.4s;}
+.why-card:nth-child(3) .why-icon{animation-delay:.8s;}
+.why-card:nth-child(4) .why-icon{animation-delay:1.2s;}
+@keyframes iconBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.why-card h3{font-size:1.1rem;font-weight:900;color:var(--cream);margin-bottom:8px;}
+.why-card p{color:#886644;font-size:.88rem;line-height:1.65;}
+
+.menu-section{padding:100px 48px;background:#0f0601;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;max-width:1100px;margin:0 auto;}
+.menu-card{background:linear-gradient(145deg,rgba(30,12,2,.9),rgba(15,6,1,.95));border:1px solid rgba(255,107,0,.1);border-radius:24px;padding:32px;cursor:none;transition:all .4s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+.menu-card::after{content:'';position:absolute;inset:0;border-radius:24px;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,107,0,.08),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;}
+.menu-card:hover::after{opacity:1;}
+.menu-card:hover{border-color:rgba(255,107,0,.4);transform:translateY(-6px) scale(1.02);box-shadow:0 24px 64px rgba(255,69,0,.2);}
+.menu-card.picked{border-color:var(--fire2);background:linear-gradient(145deg,rgba(50,18,2,.95),rgba(30,12,2,.98));box-shadow:0 0 40px rgba(255,107,0,.25);}
+.picked-crown{position:absolute;top:16px;right:16px;background:linear-gradient(135deg,var(--fire1),var(--fire3));color:white;font-size:.65rem;font-weight:800;padding:5px 12px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;display:none;}
+.menu-card.picked .picked-crown{display:block;}
+.menu-emoji{font-size:3rem;margin-bottom:16px;display:block;transition:transform .3s;}
+.menu-card:hover .menu-emoji{transform:scale(1.2) rotate(10deg);}
+.menu-name{font-family:'Permanent Marker',cursive;font-size:1.4rem;color:var(--cream);margin-bottom:8px;}
+.menu-desc{color:#886644;font-size:.85rem;line-height:1.65;margin-bottom:20px;}
+.price-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.price-badge{background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);color:var(--fire3);font-size:.75rem;font-weight:800;padding:5px 12px;border-radius:50px;}
+.price-badge.hl{background:rgba(255,69,0,.2);border-color:var(--fire2);}
+
+.order-section{padding:100px 48px;background:linear-gradient(to bottom,#0f0601,#0A0501);position:relative;}
+.order-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--fire2),transparent);}
+.order-wrap{max-width:780px;margin:0 auto;}
+.form-shell{background:rgba(255,107,0,.03);border:1px solid rgba(255,107,0,.12);border-radius:28px;padding:48px;margin-top:48px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.form-row.single{grid-template-columns:1fr;}
+.field label{display:block;font-size:.72rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#886644;margin-bottom:9px;}
+.field input,.field select,.field textarea{width:100%;background:rgba(255,107,0,.04);border:1.5px solid rgba(255,107,0,.15);border-radius:12px;color:var(--cream);font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:600;padding:14px 18px;outline:none;transition:border-color .25s,box-shadow .25s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--fire2);box-shadow:0 0 0 3px rgba(255,107,0,.12);}
+.field select option{background:#1a0800;}
+.size-row{display:flex;gap:12px;margin-bottom:20px;}
+.sz{flex:1;text-align:center;padding:14px 10px;border-radius:14px;border:2px solid rgba(255,107,0,.15);background:rgba(255,107,0,.04);cursor:none;transition:all .25s cubic-bezier(.34,1.56,.64,1);font-weight:700;color:#886644;font-size:.85rem;}
+.sz:hover{border-color:rgba(255,107,0,.4);color:var(--fire3);}
+.sz.on{border-color:var(--fire2);background:rgba(255,107,0,.15);color:var(--fire3);transform:scale(1.04);}
+.sz-price{display:block;font-size:.7rem;color:#664422;margin-top:2px;}
+.order-summary{background:rgba(255,69,0,.06);border:1px solid rgba(255,107,0,.2);border-radius:20px;padding:28px;margin:28px 0;}
+.sum-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,107,0,.08);font-size:.9rem;color:#886644;}
+.sum-row:last-child{border:none;color:var(--fire3);font-weight:900;font-size:1.15rem;padding-top:16px;}
+.sum-row span:last-child{color:var(--cream);font-weight:700;}
+.sum-row:last-child span:last-child{color:var(--fire3);font-size:1.3rem;}
+.submit-btn{width:100%;padding:20px;border:none;cursor:none;background:linear-gradient(135deg,var(--fire1),var(--fire2),var(--fire3));background-size:200%;color:white;font-family:'Permanent Marker',cursive;font-size:1.6rem;letter-spacing:2px;border-radius:16px;transition:all .3s;box-shadow:0 8px 32px rgba(255,69,0,.4);animation:btnGrad 3s linear infinite;}
+@keyframes btnGrad{0%{background-position:0%;}100%{background-position:200%;}}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(255,107,0,.6);}
+.success{display:none;margin-top:24px;background:rgba(0,200,80,.07);border:2px solid rgba(0,200,80,.3);border-radius:20px;padding:32px;text-align:center;}
+.success.show{display:block;animation:successPop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes successPop{from{opacity:0;transform:scale(.8);}to{opacity:1;transform:scale(1);}}
+.success h3{font-family:'Permanent Marker',cursive;font-size:1.8rem;color:#00C853;margin-bottom:8px;}
+.success p{color:#886644;}
+
+.tracker{padding:80px 48px 120px;background:var(--bg);}
+.tracker-wrap{max-width:1100px;margin:0 auto;}
+.export-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.export-btn{background:rgba(255,183,0,.1);border:1.5px solid rgba(255,183,0,.3);color:var(--fire3);padding:12px 24px;border-radius:50px;font-weight:800;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;cursor:none;transition:all .2s;}
+.export-btn:hover{background:rgba(255,183,0,.18);border-color:var(--fire3);transform:translateY(-2px);}
+.table-shell{overflow-x:auto;border-radius:20px;border:1px solid rgba(255,107,0,.1);}
+table{width:100%;border-collapse:collapse;}
+thead th{background:rgba(255,107,0,.08);padding:16px 18px;text-align:left;font-size:.68rem;letter-spacing:2.5px;text-transform:uppercase;color:#664422;border-bottom:1px solid rgba(255,107,0,.12);white-space:nowrap;}
+tbody td{padding:15px 18px;border-bottom:1px solid rgba(255,107,0,.06);font-size:.88rem;color:#cc9966;vertical-align:middle;}
+tbody tr:last-child td{border:none;}
+tbody tr:hover td{background:rgba(255,107,0,.04);}
+.order-id{font-weight:900;color:var(--fire3);font-family:'Permanent Marker',cursive;}
+.status-pill{display:inline-block;padding:5px 14px;border-radius:50px;font-size:.68rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;}
+.s-pending{background:rgba(150,100,50,.15);color:#cc9966;border:1px solid rgba(150,100,50,.3);}
+.s-processing{background:rgba(255,183,0,.12);color:var(--fire3);border:1px solid rgba(255,183,0,.3);}
+.s-delivered{background:rgba(0,200,80,.1);color:#00C853;border:1px solid rgba(0,200,80,.25);}
+
+footer{background:#050200;border-top:1px solid rgba(255,107,0,.12);padding:60px 48px 40px;text-align:center;position:relative;z-index:2;}
+.footer-logo{font-family:'Permanent Marker',cursive;font-size:2.8rem;background:linear-gradient(135deg,var(--fire1),var(--fire3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;}
+footer p{color:#664422;font-size:.85rem;margin:4px 0;}
+footer a{color:var(--fire3);text-decoration:none;}
+.footer-line{width:60px;height:2px;background:linear-gradient(90deg,var(--fire1),var(--fire3));margin:24px auto;}
+
+.wa-float{position:fixed;bottom:32px;right:32px;z-index:500;background:linear-gradient(135deg,#25D366,#128C7E);color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;text-decoration:none;animation:waPulse 2s ease-in-out infinite;transition:transform .2s;}
+.wa-float:hover{transform:scale(1.12);}
+@keyframes waPulse{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.4);}50%{box-shadow:0 8px 48px rgba(37,211,102,.7),0 0 0 8px rgba(37,211,102,.08);}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:16px 24px;}
+  .nav-links{display:none;}
+  .hero-content{padding:0 24px;}
+  .pizza-hero{font-size:60vw;right:-10%;opacity:.2;}
+  h1.hero-title{font-size:3rem;}
+  .why,.menu-section,.order-section,.tracker{padding:70px 24px;}
+  .form-shell{padding:28px 20px;}
+  .form-row{grid-template-columns:1fr;}
+  .size-row{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<canvas id="fireCanvas"></canvas>
+
+<nav>
+  <div class="nav-logo">🍕 Pizza Freak</div>
+  <ul class="nav-links">
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#tracker">Tracker</a></li>
+  </ul>
+  <a href="#order" class="nav-cta">🔥 Order Now</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="pizza-hero">🍕</div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="flame-icon">🔥</span> Kigali's Hottest Pizza</div>
+    <h1 class="hero-title">
+      <span class="title-line1">Piping Hot.</span>
+      <span class="title-line2">Delivered Fast.</span>
+    </h1>
+    <p class="hero-desc"><strong>Pizza Freak</strong> is Kigali's leading pizza delivery. Bold flavours, premium ingredients, rushed straight to your doorstep — every single time.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-fire"><span>🍕</span><span>Order Now</span></a>
+      <a href="#menu" class="btn-ghost"><span>See Menu ↓</span></a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>scroll</div>
+</section>
+
+<div class="ticker"><div class="ticker-inner" id="ticker"></div></div>
+
+<section class="why" id="why">
+  <div style="max-width:1100px;margin:0 auto;text-align:center">
+    <div class="section-eyebrow reveal">Why Kigali Loves Us</div>
+    <h2 class="section-title reveal">The Pizza Freak Promise</h2>
+    <div class="why-grid">
+      <div class="why-card reveal"><span class="why-icon">⚡</span><h3>Lightning Fast</h3><p>Average delivery under 30 minutes across all of Kigali. Your pizza waits for no one.</p></div>
+      <div class="why-card reveal"><span class="why-icon">🔥</span><h3>Always Hot</h3><p>Insulated delivery bags keep every pizza scorching hot at your doorstep.</p></div>
+      <div class="why-card reveal"><span class="why-icon">🧀</span><h3>Real Ingredients</h3><p>Premium cheese, fresh toppings, handcrafted dough — no shortcuts, ever.</p></div>
+      <div class="why-card reveal"><span class="why-icon">📍</span><h3>All of Kigali</h3><p>Remera, Kimironko, Nyamirambo, Kicukiro — we deliver everywhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div style="max-width:1100px;margin:0 auto 48px" class="reveal">
+    <div class="section-eyebrow">Fresh From the Oven</div>
+    <h2 class="section-title">Pick Your Poison 🌶️</h2>
+    <p style="color:#664422;font-size:.95rem">Tap a pizza to select it, then scroll down to order.</p>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section class="order-section" id="order">
+  <div class="order-wrap">
+    <div class="section-eyebrow reveal">Ready? Let's Go</div>
+    <h2 class="section-title reveal">Place Your Order 🍕</h2>
+    <div class="form-shell reveal">
+      <div class="form-row">
+        <div class="field"><label>Your Name</label><input type="text" id="fname" placeholder="Jean Pierre"></div>
+        <div class="field"><label>Phone Number</label><input type="tel" id="fphone" placeholder="+250 788 000 000"></div>
+      </div>
+      <div class="form-row single">
+        <div class="field"><label>Delivery Address</label><input type="text" id="faddr" placeholder="KG 5 Ave, Remera, Kigali"></div>
+      </div>
+      <div class="form-row single">
+        <div class="field"><label>Selected Pizza</label><select id="fpizza"><option value="">-- Tap a pizza above or pick here --</option></select></div>
+      </div>
+      <div style="margin-bottom:20px">
+        <label style="display:block;font-size:.72rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#886644;margin-bottom:12px;">Choose Size</label>
+        <div class="size-row" id="sizeRow"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Quantity</label><input type="number" id="fqty" value="1" min="1" max="20" oninput="calcTotal()"></div>
+        <div class="field"><label>Payment</label><select id="fpay"><option>Mobile Money (MTN)</option><option>Mobile Money (Airtel)</option><option>Cash on Delivery</option><option>Card on Delivery</option></select></div>
+      </div>
+      <div class="form-row single">
+        <div class="field"><label>Special Notes</label><textarea id="fnotes" rows="3" placeholder="Extra cheese, no onions, ring the bell..."></textarea></div>
+      </div>
+      <div class="order-summary">
+        <div class="sum-row"><span>🍕 Pizza</span><span id="s-pizza">—</span></div>
+        <div class="sum-row"><span>📏 Size</span><span id="s-size">—</span></div>
+        <div class="sum-row"><span>🔢 Qty</span><span id="s-qty">—</span></div>
+        <div class="sum-row"><span>💵 Unit Price</span><span id="s-unit">—</span></div>
+        <div class="sum-row"><span>🧾 TOTAL</span><span id="s-total">— RWF</span></div>
+      </div>
+      <button class="submit-btn" onclick="placeOrder()">🔥 SEND MY ORDER 🔥</button>
+      <div class="success" id="successBox">
+        <h3>🎉 Order Received!</h3>
+        <p>Your pizza is being made right now. Get ready — it's coming HOT! 🔥</p>
+        <p style="margin-top:8px;font-size:.8rem">Check the tracker below ↓</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tracker" id="tracker">
+  <div class="tracker-wrap">
+    <div class="section-eyebrow reveal">Live Dashboard</div>
+    <h2 class="section-title reveal">Order Tracker 📋</h2>
+    <div class="export-bar reveal">
+      <p style="color:#664422;font-size:.85rem">All orders saved here. Export anytime.</p>
+      <button class="export-btn" onclick="exportCSV()">⬇ Export to Excel</button>
+    </div>
+    <div class="table-shell reveal">
+      <table>
+        <thead><tr><th>Order ID</th><th>Time</th><th>Customer</th><th>Phone</th><th>Pizza</th><th>Size</th><th>Qty</th><th>Total (RWF)</th><th>Payment</th><th>Status</th></tr></thead>
+        <tbody id="orderBody"><tr><td colspan="10" style="text-align:center;color:#442200;padding:40px;font-size:.9rem;">No orders yet. Be the first! 🍕</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Pizza Freak</div>
+  <div class="footer-line"></div>
+  <p>Kigali's Hottest Pizza Delivery 🔥</p>
+  <p style="margin-top:8px"><a href="https://wa.me/message/AAABTAVMUT2YA1" target="_blank">📱 WhatsApp Us</a> &nbsp;|&nbsp; <a href="https://instagram.com/pizzafreakrw" target="_blank">📸 @pizzafreakrw</a></p>
+  <p style="margin-top:20px;font-size:.75rem">© 2026 Pizza Freak Kigali. All rights reserved.</p>
+</footer>
+
+<a href="https://wa.me/message/AAABTAVMUT2YA1" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cursor'),trail=document.getElementById('cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+setInterval(()=>{tx+=(mx-tx)*.18;ty+=(my-ty)*.18;trail.style.left=tx+'px';trail.style.top=ty+'px';},16);
+document.querySelectorAll('a,button,.menu-card,.sz,.why-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='36px';cur.style.height='36px';cur.style.opacity='.5';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='20px';cur.style.height='20px';cur.style.opacity='1';});
+});
+
+// FIRE PARTICLES
+const canvas=document.getElementById('fireCanvas'),ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+const particles=[];
+function spawnP(){
+  particles.push({x:Math.random()*canvas.width,y:canvas.height,vx:(Math.random()-.5)*1.2,vy:-(Math.random()*3+1.5),life:1,size:Math.random()*4+2,hue:Math.random()*40});
+}
+(function drawFire(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<3;i++)if(Math.random()<.4)spawnP();
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.life-=.008;p.vy*=.99;
+    if(p.life<=0){particles.splice(i,1);continue;}
+    const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.size*3);
+    g.addColorStop(0,`hsla(${20+p.hue},100%,70%,${p.life*.6})`);
+    g.addColorStop(1,`hsla(${10+p.hue},100%,40%,0)`);
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size*3,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+  }
+  requestAnimationFrame(drawFire);
+})();
+
+// TICKER
+const tickItems=['🔥 Hot & Fresh','🍕 Pizza Freak Kigali','⚡ 30 Min Delivery','🧀 Real Cheese','🌶️ Bold Flavors','📍 All of Kigali','🍖 Premium Toppings','💥 Order Now'];
+const tk=document.getElementById('ticker');
+let ts='';
+for(let i=0;i<6;i++)tickItems.forEach(t=>{ts+=`<span class="ticker-item">${t}</span><span class="ticker-item" style="opacity:.3">✦</span>`;});
+tk.innerHTML=ts;
+
+// MENU
+const MENU=[
+  {name:"Margherita",emoji:"🍕",desc:"Classic tomato sauce, fresh mozzarella & fragrant basil",prices:{Small:4500,Medium:6000,Large:8000}},
+  {name:"Pepperoni",emoji:"🍖",desc:"Loaded with premium spicy pepperoni slices on rich tomato",prices:{Small:5000,Medium:6500,Large:9000}},
+  {name:"BBQ Chicken",emoji:"🍗",desc:"Smoky grilled chicken, tangy BBQ sauce & caramelised onions",prices:{Small:5500,Medium:7000,Large:9000}},
+  {name:"Veggie Supreme",emoji:"🥦",desc:"Colourful bell peppers, mushrooms, black olives & onions",prices:{Small:4000,Medium:5500,Large:7500}},
+  {name:"Meat Lovers",emoji:"🥩",desc:"Pepperoni, spiced sausage, beef mince & crispy bacon",prices:{Small:6000,Medium:8000,Large:10000}},
+  {name:"Spicy Inferno",emoji:"🌶️",desc:"Jalapeños, chili flakes, habanero sauce — NOT for the faint-hearted",prices:{Small:5000,Medium:6500,Large:9000}},
+  {name:"Four Cheese",emoji:"🧀",desc:"Mozzarella, aged cheddar, parmesan & smoky gouda blend",prices:{Small:5500,Medium:7000,Large:9500}},
+  {name:"Hawaiian",emoji:"🍍",desc:"Juicy ham, sweet pineapple chunks & stretchy mozzarella",prices:{Small:4500,Medium:6000,Large:8000}},
+];
+
+const grid=document.getElementById('menuGrid'),fpizza=document.getElementById('fpizza');
+MENU.forEach((p,idx)=>{
+  const card=document.createElement('div');
+  card.className='menu-card reveal';card.dataset.idx=idx;
+  card.innerHTML=`<div class="picked-crown">✓ Selected</div><span class="menu-emoji">${p.emoji}</span><div class="menu-name">${p.name}</div><div class="menu-desc">${p.desc}</div><div class="price-badges"><span class="price-badge">S: ${p.prices.Small.toLocaleString()} RWF</span><span class="price-badge">M: ${p.prices.Medium.toLocaleString()} RWF</span><span class="price-badge hl">L: ${p.prices.Large.toLocaleString()} RWF</span></div>`;
+  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+  card.addEventListener('click',()=>{document.querySelectorAll('.menu-card').forEach(c=>c.classList.remove('picked'));card.classList.add('picked');fpizza.value=p.name;calcTotal();document.getElementById('order').scrollIntoView({behavior:'smooth'});});
+  grid.appendChild(card);
+  const opt=document.createElement('option');opt.value=p.name;opt.textContent=`${p.emoji} ${p.name}`;fpizza.appendChild(opt);
+});
+fpizza.addEventListener('change',calcTotal);
+
+// SIZE
+let curSize='Large';
+['Small','Medium','Large'].forEach(sz=>{
+  const btn=document.createElement('div');
+  btn.className='sz'+(sz==='Large'?' on':'');btn.dataset.sz=sz;
+  btn.innerHTML=`${sz}<span class="sz-price">from ${MENU[0].prices[sz].toLocaleString()} RWF</span>`;
+  btn.addEventListener('click',()=>{document.querySelectorAll('.sz').forEach(b=>b.classList.remove('on'));btn.classList.add('on');curSize=sz;calcTotal();});
+  document.getElementById('sizeRow').appendChild(btn);
+});
+
+function getP(){return MENU.find(p=>p.name===fpizza.value);}
+function calcTotal(){
+  const p=getP(),qty=parseInt(document.getElementById('fqty').value)||1,price=p?p.prices[curSize]:0;
+  document.getElementById('s-pizza').textContent=p?`${p.emoji} ${p.name}`:'—';
+  document.getElementById('s-size').textContent=curSize;
+  document.getElementById('s-qty').textContent=qty;
+  document.getElementById('s-unit').textContent=price?price.toLocaleString()+' RWF':'—';
+  document.getElementById('s-total').textContent=price?(price*qty).toLocaleString()+' RWF':'— RWF';
+}
+calcTotal();
+
+// ORDERS
+const orders=[];let oc=1;
+function placeOrder(){
+  const name=document.getElementById('fname').value.trim(),phone=document.getElementById('fphone').value.trim(),addr=document.getElementById('faddr').value.trim(),pizza=fpizza.value;
+  const qty=parseInt(document.getElementById('fqty').value)||1,pay=document.getElementById('fpay').value,notes=document.getElementById('fnotes').value.trim();
+  if(!name||!phone||!addr||!pizza){alert('⚠️ Please fill all required fields and select a pizza!');return;}
+  const p=getP(),price=p.prices[curSize],total=price*qty,now=new Date();
+  const time=now.toLocaleTimeString('en-RW',{hour:'2-digit',minute:'2-digit'}),id='PF-'+String(oc++).padStart(3,'0');
+  orders.push({id,time,name,phone,addr,pizza:`${p.emoji} ${p.name}`,size:curSize,qty,price,total,pay,notes,status:'Pending'});
+  renderTable();
+  const box=document.getElementById('successBox');box.classList.add('show');setTimeout(()=>box.classList.remove('show'),6000);
+  ['fname','fphone','faddr','fnotes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fqty').value=1;fpizza.value='';
+  document.querySelectorAll('.menu-card').forEach(c=>c.classList.remove('picked'));calcTotal();
+  document.getElementById('tracker').scrollIntoView({behavior:'smooth'});
+}
+function renderTable(){
+  const tbody=document.getElementById('orderBody');
+  if(!orders.length){tbody.innerHTML='<tr><td colspan="10" style="text-align:center;color:#442200;padding:40px;">No orders yet 🍕</td></tr>';return;}
+  tbody.innerHTML=[...orders].reverse().map(o=>`<tr><td class="order-id">${o.id}</td><td>${o.time}</td><td style="font-weight:700;color:var(--cream)">${o.name}</td><td>${o.phone}</td><td>${o.pizza}</td><td>${o.size}</td><td style="text-align:center;font-weight:700">${o.qty}</td><td style="font-weight:900;color:var(--fire3)">${o.total.toLocaleString()}</td><td style="font-size:.78rem">${o.pay}</td><td><span class="status-pill s-pending">Pending</span></td></tr>`).join('');
+}
+function exportCSV(){
+  if(!orders.length){alert('No orders to export yet!');return;}
+  const h=['Order ID','Time','Customer','Phone','Address','Pizza','Size','Qty','Unit Price (RWF)','Total (RWF)','Payment','Notes','Status'];
+  const rows=orders.map(o=>[o.id,o.time,o.name,o.phone,o.addr,o.pizza,o.size,o.qty,o.price,o.total,o.pay,o.notes,o.status]);
+  const csv=[h,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=`PizzaFreak_Orders_${new Date().toISOString().slice(0,10)}.csv`;a.click();
+}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.1+'s';obs.observe(el);});
+</script>
+</body>
+</html>
